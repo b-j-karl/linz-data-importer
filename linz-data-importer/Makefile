@@ -67,14 +67,16 @@ PLUGIN_UPLOAD = $(c)/plugin_upload.py
 
 RESOURCE_SRC=$(shell grep '^ *<file' resources.qrc | sed 's@</file>@@g;s/.*>//g' | tr '\n' ' ')
 
-QGISDIR=.qgis2
+QGISDIR=.local/share/QGIS/QGIS3
 
 default: compile
 
 compile: $(COMPILED_RESOURCE_FILES)
 
+# pyrcc5/pyrcc6 no longer needed — resources.py is a no-op stub.
+# Icons are loaded directly from the file system.
 %.py : %.qrc $(RESOURCES_SRC)
-	pyrcc5 -o $*.py  $<
+	@echo "Skipping resource compilation (icons loaded from filesystem)"
 
 %.qm : %.ts
 	$(LRELEASE) $<
