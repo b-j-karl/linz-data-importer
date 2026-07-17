@@ -30,6 +30,8 @@ from qgis.PyQt.QtCore import QSettings, Qt  # pylint:disable=import-error
 from qgis.PyQt.QtTest import QTest  # pylint:disable=import-error
 from qgis.utils import iface, plugins  # pylint:disable=import-error
 
+from linz_data_importer.compat import MatchFixedString  # pylint:disable=import-error
+
 WAIT = 1000
 MAP_REFRESH_WAIT = 4000
 
@@ -281,7 +283,7 @@ class UserWorkFlows(unittest.TestCase):
         self.ldi.dlg.close()
         QgsProject.instance().removeAllMapLayers()
         self.ldi.services_loaded = False
-        item = self.ldi.dlg.uListOptions.findItems("ALL", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("ALL", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
 
     @unittest.skip(
@@ -388,7 +390,7 @@ class UserWorkFlows(unittest.TestCase):
         """
 
         # Select 'ALL' table view
-        item = self.ldi.dlg.uListOptions.findItems("ALL", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("ALL", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
 
         # Test the tableview widget is current stackedWidget
@@ -434,7 +436,7 @@ class UserWorkFlows(unittest.TestCase):
 
         # Select WxS table view
         item = self.ldi.dlg.uListOptions.findItems(
-            service.upper(), Qt.MatchFixedString
+            service.upper(), MatchFixedString
         )[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
 
@@ -484,7 +486,7 @@ class UserWorkFlows(unittest.TestCase):
         """
 
         # Set up
-        item = self.ldi.dlg.uListOptions.findItems("ALL", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("ALL", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         # Tests
         # Test there is data

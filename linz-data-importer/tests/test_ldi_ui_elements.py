@@ -17,7 +17,7 @@
 
 import unittest
 
-from qgis.PyQt.Qt import QComboBox  # pylint:disable=import-error
+from qgis.PyQt.QtWidgets import QComboBox  # pylint:disable=import-error
 from qgis.PyQt.QtCore import Qt  # pylint:disable=import-error
 from qgis.PyQt.QtTest import QTest  # pylint:disable=import-error
 from qgis.PyQt.QtWidgets import (  # pylint:disable=import-error
@@ -29,6 +29,8 @@ from qgis.PyQt.QtWidgets import (  # pylint:disable=import-error
     QTextEdit,
 )
 from qgis.utils import plugins  # pylint:disable=import-error
+
+from linz_data_importer.compat import MatchFixedString  # pylint:disable=import-error
 
 WAIT = 1000
 
@@ -56,7 +58,7 @@ class UiTest(unittest.TestCase):
         self.ldi.services_loaded = False
 
         # Remove filter set tab back to "ALL"
-        item = self.ldi.dlg.uListOptions.findItems("ALL", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("ALL", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 0)
 
@@ -81,7 +83,7 @@ class UiTest(unittest.TestCase):
         self.assertEqual(type(self.ldi.dlg.uLabelImgPreview), QLabel)
         self.assertEqual(type(self.ldi.dlg.uLabelWarning), QLabel)
         # StackWidget - Settings
-        item = self.ldi.dlg.uListOptions.findItems("Help", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("Help", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(type(self.ldi.dlg.uComboBoxDomain), QComboBox)
         self.assertEqual(type(self.ldi.dlg.uBtnAddDomain), QPushButton)
@@ -116,7 +118,7 @@ class UiTest(unittest.TestCase):
         should now be == 1
         """
 
-        item = self.ldi.dlg.uListOptions.findItems("Settings", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("Settings", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 1)
 
@@ -127,7 +129,7 @@ class UiTest(unittest.TestCase):
         should now be == 0
         """
 
-        item = self.ldi.dlg.uListOptions.findItems("ALL", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("ALL", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 0)
 
@@ -138,7 +140,7 @@ class UiTest(unittest.TestCase):
         should now be == 2
         """
 
-        item = self.ldi.dlg.uListOptions.findItems("Help", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("Help", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 2)
 
@@ -148,7 +150,7 @@ class UiTest(unittest.TestCase):
         When 'WMTS' is clicked - the stacked widgets current index
         should now be == 0
         """
-        item = self.ldi.dlg.uListOptions.findItems("WMTS", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("WMTS", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 0)
 
@@ -159,7 +161,7 @@ class UiTest(unittest.TestCase):
         should now be == 0
         """
 
-        item = self.ldi.dlg.uListOptions.findItems("WFS", Qt.MatchFixedString)[0]
+        item = self.ldi.dlg.uListOptions.findItems("WFS", MatchFixedString)[0]
         self.ldi.dlg.uListOptions.itemClicked.emit(item)
         self.assertEqual(self.ldi.dlg.uStackedWidget.currentIndex(), 0)
 

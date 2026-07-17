@@ -22,6 +22,30 @@ from qgis.PyQt.QtCore import (  # pylint:disable=import-error
 )
 from qgis.PyQt.QtWidgets import QComboBox, QCompleter  # pylint:disable=import-error
 
+try:
+    from .compat import (
+        CaseInsensitive,
+        DisplayRole,
+        Horizontal,
+        ItemIsEnabled,
+        ItemIsSelectable,
+        StrongFocus,
+        UnfilteredPopupCompletion,
+    )
+except ImportError:
+    # When uic.loadUiType imports this module as a top-level module (no package
+    # context), relative imports fail.  Fall back to an absolute import so the
+    # custom widget can still be resolved.
+    from compat import (  # type: ignore[no-redef]
+        CaseInsensitive,
+        DisplayRole,
+        Horizontal,
+        ItemIsEnabled,
+        ItemIsSelectable,
+        StrongFocus,
+        UnfilteredPopupCompletion,
+    )
+
 ## Below model not currently in-use
 # class TableView(QTableView):
 #
@@ -112,7 +136,7 @@ class TableModel(QAbstractTableModel):
 
         if not index.isValid():
             return None
-        if role != Qt.DisplayRole:
+        if role != DisplayRole:
             return None
         return str(self.arraydata[index.row()][index.column()])
 
@@ -156,7 +180,7 @@ class TableModel(QAbstractTableModel):
         :rtype: str
         """
 
-        if orientation == Qt.Horizontal and role == Qt.DisplayRole:
+        if orientation == Horizontal and role == DisplayRole:
             return self.header[col]
         return None
 
@@ -170,7 +194,7 @@ class TableModel(QAbstractTableModel):
         :rtype: PyQt4.QtCore.ItemFlags
         """
 
-        return Qt.ItemIsEnabled | Qt.ItemIsSelectable
+        return ItemIsEnabled | ItemIsSelectable
 
 
 class ExtendedCombobox(QComboBox):
@@ -189,14 +213,14 @@ class ExtendedCombobox(QComboBox):
 
         super().__init__(parent)
 
-        self.setFocusPolicy(Qt.StrongFocus)
+        self.setFocusPolicy(StrongFocus)
         self.setEditable(True)
         self.completer = QCompleter(self)
 
         # always show all completions
-        self.completer.setCompletionMode(QCompleter.UnfilteredPopupCompletion)
+        self.completer.setCompletionMode(UnfilteredPopupCompletion)
         self.p_filter_model = QSortFilterProxyModel(self)
-        self.p_filter_model.setFilterCaseSensitivity(Qt.CaseInsensitive)
+        self.p_filter_model.setFilterCaseSensitivity(CaseInsensitive)
         self.completer.setPopup(self.view())
         self.setCompleter(self.completer)
         self.lineEdit().textEdited.connect(self.p_filter_model.setFilterFixedString)
