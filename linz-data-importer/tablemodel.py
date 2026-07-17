@@ -22,15 +22,29 @@ from qgis.PyQt.QtCore import (  # pylint:disable=import-error
 )
 from qgis.PyQt.QtWidgets import QComboBox, QCompleter  # pylint:disable=import-error
 
-from .compat import (
-    CaseInsensitive,
-    DisplayRole,
-    Horizontal,
-    ItemIsEnabled,
-    ItemIsSelectable,
-    StrongFocus,
-    UnfilteredPopupCompletion,
-)
+try:
+    from .compat import (
+        CaseInsensitive,
+        DisplayRole,
+        Horizontal,
+        ItemIsEnabled,
+        ItemIsSelectable,
+        StrongFocus,
+        UnfilteredPopupCompletion,
+    )
+except ImportError:
+    # When uic.loadUiType imports this module as a top-level module (no package
+    # context), relative imports fail.  Fall back to an absolute import so the
+    # custom widget can still be resolved.
+    from compat import (  # type: ignore[no-redef]
+        CaseInsensitive,
+        DisplayRole,
+        Horizontal,
+        ItemIsEnabled,
+        ItemIsSelectable,
+        StrongFocus,
+        UnfilteredPopupCompletion,
+    )
 
 ## Below model not currently in-use
 # class TableView(QTableView):
